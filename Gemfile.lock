@@ -324,7 +324,7 @@ DEPENDENCIES
   spring-watcher-listen
 
 RUBY VERSION
-   ruby 3.4.8p72
+   ruby 3.4.13p195
 
 BUNDLED WITH
    2.4.9
