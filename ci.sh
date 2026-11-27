@@ -2,6 +2,7 @@
 
 set -e -x
 
+bundle exec rspec
 bundle exec brakeman
 bundle exec bundler-audit
 bundle exec rubocop
