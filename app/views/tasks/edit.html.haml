@@ -7,4 +7,9 @@
       options_for_select(@projects.map { |p| [p.name, p.id] }, @project.id)
 
   = render partial: 'fields', locals: { f: f }
+
+  .field
+    = f.checkbox :_destroy
+    = f.label :_destroy, 'Delete this task'
+
   = f.submit 'Save Task', class: 'ui button'

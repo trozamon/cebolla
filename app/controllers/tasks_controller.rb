@@ -1,7 +1,7 @@
 class TasksController < AuthedController
   before_action :set_task,
-                only: %i[complete destroy edit resolve show start unstart update]
-  before_action :set_project, only: %i[create destroy edit new show]
+                only: %i[complete edit resolve show start unstart update]
+  before_action :set_project, only: %i[create edit new show]
 
   def complete
     change_state :closed
@@ -22,12 +22,6 @@ class TasksController < AuthedController
 
   def edit
     @projects = @project.customer.projects
-  end
-
-  def destroy
-    @task.destroy!
-    flash[:success] = "Removed task #{@task.subject}"
-    redirect_to project_path(@project)
   end
 
   def index
@@ -55,12 +49,22 @@ class TasksController < AuthedController
   end
 
   def update
+    if params.fetch(:task, {}).fetch(:_destroy, '0') == '1'
+      subj = @task.subject
+      proj = @task.project
+
+      @task.destroy!
+      flash[:success] = "Deleted task: \"#{subj}\""
+      return redirect_to project_path(proj)
+    end
+
     if @task.estimate_id.present? && @task.estimate.status_active?
       @task.update!(task_params.except(:est_hours))
     else
       @task.update!(task_params)
     end
 
+    flash[:success] = 'Updated task'
     redirect_to task_path(@task)
   end
 
@@ -75,26 +79,23 @@ class TasksController < AuthedController
     redirect_to tasks_path
   end
 
-
   def set_task
     @task = Task.find(params[:id])
   end
 
   def set_project
-    if @task
-      @project = @task.project
-    else
-      @project = Project.find(params[:project_id])
-    end
+    @project = @task&.project || Project.find(params[:project_id])
   end
 
   def task_params
     params.require(:task)
-          .permit(:subject,
-                  :project_id,
-                  :description,
-                  :est_hours,
-                  :state,
-                  :kind)
+          .permit(
+            :description,
+            :est_hours,
+            :kind,
+            :project_id,
+            :state,
+            :subject
+          )
   end
 end

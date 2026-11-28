@@ -64,7 +64,6 @@
       %th Act/Est
       %th/
       %th/
-      %th/
 
   %tbody
     - @project.tasks.open.order(:subject).each do |task|
@@ -76,11 +75,6 @@
         %td #{task.hours.sum(:num)}/#{task.est_hours}
         %td= link_to 'Edit', edit_task_path(task)
         %td= link_to 'Add hours', new_task_hour_path(task)
-        %td
-          = link_to 'Destroy',
-            task_path(task),
-            method: :delete,
-            data: { confirm: 'Are you sure you want to remove this task?' }
 
 %h3 Closed, unbilled
 

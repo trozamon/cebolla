@@ -28,7 +28,7 @@ Rails.application.routes.draw do
     resources :tasks, only: %i[create new]
   end
 
-  resources :tasks, only: %i[destroy edit index show update] do
+  resources :tasks, only: %i[edit index show update] do
     resources :hours, only: %i[create new]
 
     post :complete, on: :member
