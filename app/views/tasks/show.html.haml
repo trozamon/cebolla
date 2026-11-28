@@ -1,3 +1,6 @@
+%div
+  = link_to @project.name, project_path(@project)
+  &nbsp;&gt;
 %h1= @task.subject
 
 %p= link_to 'Edit', edit_task_path(@task)
