@@ -1,7 +1,8 @@
 !!!
 %html
   %head
-    %title Cebolla
+    %title
+      #{Rails.env.development? ? '[DEV] ' : ''}Cebolla
     = csrf_meta_tags
     = csp_meta_tag
 
